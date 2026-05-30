@@ -1,26 +1,244 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Smart Expense Tracker Design System - Dark theme with electric accents */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Base Colors */
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    /* Card & Surface Colors */
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --card-glass: 224 71% 4% / 0.8;
+
+    /* Popover Colors */
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+
+    /* Electric Primary Colors */
+    --primary: 270 91% 65%;
+    --primary-foreground: 213 31% 91%;
+    --primary-glow: 270 91% 75%;
+    --primary-dark: 270 91% 45%;
+
+    /* Electric Secondary Colors */
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 213 31% 91%;
+    --secondary-glow: 217 32% 27%;
+
+    /* Muted Colors */
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Electric Accent Colors */
+    --accent: 142 71% 45%;
+    --accent-foreground: 213 31% 91%;
+    --accent-glow: 142 71% 55%;
+
+    /* Expense Categories */
+    --expense-food: 25 95% 53%;
+    --expense-transport: 217 91% 60%;
+    --expense-entertainment: 329 86% 70%;
+    --expense-shopping: 142 71% 45%;
+    --expense-bills: 48 96% 53%;
+    --expense-health: 338 82% 62%;
+
+    /* Alert Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 213 31% 91%;
+    --warning: 48 96% 53%;
+    --warning-foreground: 224 71% 4%;
+    --success: 142 71% 45%;
+    --success-foreground: 213 31% 91%;
+
+    /* Border & Input */
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 270 91% 65%;
+
+    /* Glass Effects */
+    --glass-bg: 224 71% 4% / 0.4;
+    --glass-border: 213 31% 91% / 0.1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(270 91% 65%), hsl(270 91% 45%));
+    --gradient-electric: linear-gradient(135deg, hsl(270 91% 65%), hsl(142 71% 45%));
+    --gradient-card: linear-gradient(135deg, hsl(224 71% 4% / 0.8), hsl(217 32% 17% / 0.6));
+    --gradient-expense: linear-gradient(135deg, hsl(270 91% 65% / 0.1), hsl(142 71% 45% / 0.1));
+
+    /* Shadows & Glows */
+    --shadow-glass: 0 8px 32px hsl(224 71% 4% / 0.3);
+    --shadow-primary: 0 0 30px hsl(270 91% 65% / 0.3);
+    --shadow-success: 0 0 20px hsl(142 71% 45% / 0.3);
+    --shadow-hover: 0 20px 40px hsl(224 71% 4% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: var(--gradient-card);
+    background-attachment: fixed;
+  }
+
+  /* Glass morphism utility classes */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Used by cards on dashboard & auth (matches glass + radius) */
+  .glass-card {
+    @apply glass rounded-xl;
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .glow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  /* Expense category colors */
+  .expense-food { color: hsl(var(--expense-food)); }
+  .expense-transport { color: hsl(var(--expense-transport)); }
+  .expense-entertainment { color: hsl(var(--expense-entertainment)); }
+  .expense-shopping { color: hsl(var(--expense-shopping)); }
+  .expense-bills { color: hsl(var(--expense-bills)); }
+  .expense-health { color: hsl(var(--expense-health)); }
+
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
 }
