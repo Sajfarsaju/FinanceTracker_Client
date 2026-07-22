@@ -1,4 +1,4 @@
-########################################################### FinanceTracker — Frontend ###########################################################
+##################### FinanceTracker — Frontend #####################
 
 Web UI for FinanceTracker: a personal finance dashboard for tracking expenses, income, receivables, and budgets. Built with Next.js (App Router), React, Tailwind CSS, and shadcn/radix UI components.
 
