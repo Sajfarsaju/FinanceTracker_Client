@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+########################################################### FinanceTracker — Frontend ###########################################################
+
+Web UI for FinanceTracker: a personal finance dashboard for tracking expenses, income, receivables, and budgets. Built with Next.js (App Router), React, Tailwind CSS, and shadcn/radix UI components.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) + React 19, TypeScript
+- **Styling:** Tailwind CSS + `tailwindcss-animate`
+- **UI components:** shadcn/ui-style components on Radix UI primitives (`components/ui/`)
+- **Data fetching/state:** TanStack React Query
+- **Forms/validation:** react-hook-form + zod
+- **Charts:** Recharts
+- **Other:** Framer Motion (animation), date-fns, lucide-react / react-icons (icons), Sonner / react-toastify (toasts)
+
+## Project Structure
+
+```
+frontend/
+├── app/
+│   ├── layout.tsx        # Root layout, fonts, providers
+│   ├── page.tsx          # Home route → renders HomePage/FinanceDashboard
+│   ├── auth/page.tsx     # Login / signup / OTP verification flow
+│   ├── providers.tsx     # React Query provider, etc.
+│   └── not-found.tsx     # 404 page
+├── components/
+│   ├── FinanceDashboard.tsx        # Main dashboard shell
+│   ├── ExpenseForm.tsx / ExpenseList.tsx / ExpenseStats.tsx
+│   ├── IncomeForm.tsx / IncomeList.tsx
+│   ├── BudgetSetup.tsx
+│   ├── ReceivablesOwedSection.tsx
+│   ├── CustomCategoryModal.tsx / ManageParentGroupsModal.tsx / ExpenseCategoryCombobox.tsx
+│   ├── CategorizePastExpensesModal.tsx / EditExpenseDialog.tsx / DisablePrivacyModal.tsx
+│   ├── auth-page.tsx / home-page.tsx / not-found-content.tsx
+│   └── ui/                          # Reusable shadcn/radix primitives (button, dialog, table, etc.)
+├── hooks/                # Custom hooks (e.g. useJustSignedIn, use-mobile, use-toast)
+├── lib/
+│   ├── api.ts              # Fetch wrapper, auth token handling, API base URL resolution
+│   ├── types.ts            # Shared TypeScript types (Expense, Income, AppUser, ...)
+│   ├── categoryGroups.ts / customCategoryDefs.ts
+│   ├── jwt-expiry.ts        # Client-side JWT expiry checks
+│   └── utils.ts
+└── next.config.ts        # Dev proxy: /api/* → local Express backend
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- The [backend API](../backend/README.md) running locally (or a deployed backend URL)
+
+### Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd frontend
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+By default in dev, requests to `/api/*` are proxied by Next.js (see `next.config.ts`) to the local Express server on `http://127.0.0.1:5000`. Start the backend first:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend && npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment Variables
 
-## Learn More
+Env files are loaded by mode — `npm run dev` reads `.env.development`, `npm run build`/`start` reads `.env.production`. See `.env.example` for the full explanation. Key variables:
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Browser | Base API URL. Leave **unset** in dev to use the same-origin `/api` proxy. Set to the deployed backend URL in production. |
+| `INTERNAL_API_URL` | Server (SSR) | API URL used for server-side fetches. |
+| `FINANCETRACKER_BACKEND_ORIGIN` / `BACKEND_URL` | Server | Overrides the dev proxy target (e.g. Docker, LAN, non-default port). |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For a one-off local override, create a gitignored `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Do not** set `NEXT_PUBLIC_API_URL=http://localhost:3000/api` — that points at Next.js itself, not the API, and will 404.
 
-## Deploy on Vercel
+### Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server with hot reload |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Auth Notes
+
+- JWT is stored in `localStorage` (key defined in `lib/api.ts`) — simple for a single-user SPA, but readable by any script on the origin. For multi-user production hardening, migrate to httpOnly + Secure cookies with CSRF protection.
+- `lib/jwt-expiry.ts` + a custom `financeflow-auth-expired` event handle proactive session-expiry detection and redirect to `/auth`.
+
+## Deployment
+
+Deployed to Vercel in production, talking to a Render-hosted backend:
+- Set `NEXT_PUBLIC_API_URL` (and `INTERNAL_API_URL` if using SSR fetches) to the deployed backend URL.
+- Ensure the backend's `CORS_ORIGIN` includes this app's deployed URL.
